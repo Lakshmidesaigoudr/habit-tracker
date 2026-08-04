@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h2>
+My Habits
+</h2>
+
+
+<a href="/habits/new"
+class="btn btn-primary mb-3">
+
+Add Habit
+
+</a>
+
+
+
+{% for item in habits %}
+
+
+<div class="card mb-3">
+
+
+<div class="card-body">
+
+
+<h4>
+{{item.habit.name}}
+</h4>
+
+
+<p>
+{{item.habit.description}}
+</p>
+
+
+<p>
+Current streak:
+<b>{{item.current_streak}}</b>
+</p>
+
+
+<p>
+Longest streak:
+<b>{{item.longest_streak}}</b>
+</p>
+
+
+
+<form method="post"
+action="/habits/{{item.habit.id}}/checkin">
+
+<button class="btn btn-success">
+
+Mark Done Today
+
+</button>
+
+</form>
+
+
+
+<a class="btn btn-info mt-2"
+href="/habits/{{item.habit.id}}">
+View
+
+</a>
+
+
+<a class="btn btn-warning mt-2"
+href="/habits/{{item.habit.id}}/edit">
+
+Edit
+
+</a>
+
+
+<form method="post"
+style="display:inline"
+action="/habits/{{item.habit.id}}/delete">
+
+
+<button class="btn btn-danger mt-2">
+
+Delete
+
+</button>
+
+
+</form>
+
+
+
+</div>
+
+</div>
+
+
+{% else %}
+
+
+<p>
+No habits created yet.
+</p>
+
+
+{% endfor %}
+
+
+
+{% endblock %}

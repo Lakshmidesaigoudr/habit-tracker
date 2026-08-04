@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h2>
+{{habit.name}}
+</h2>
+
+
+<p>
+{{habit.description}}
+</p>
+
+
+<h4>
+Statistics
+</h4>
+
+
+<p>
+Current streak:
+{{current_streak}}
+</p>
+
+
+<p>
+Longest streak:
+{{longest_streak}}
+</p>
+
+
+
+<h4>
+History
+</h4>
+
+
+<ul>
+
+{% for date in checkins %}
+
+<li>
+{{date}} ✓
+</li>
+
+{% else %}
+
+<li>
+No check-ins yet
+</li>
+
+{% endfor %}
+
+</ul>
+
+
+
+<form method="post"
+action="/habits/{{habit.id}}/delete">
+
+
+<button class="btn btn-danger">
+
+Delete Habit
+
+</button>
+
+
+</form>
+
+
+
+{% endblock %}
